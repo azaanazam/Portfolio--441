@@ -1,0 +1,111 @@
+.sky {
+  height: 100vh;
+  margin-top: 170px;
+  background: linear-gradient(to top, #609ce2, #ffffff);
+  position: relative;
+}
+
+/* Main Box */
+.kite-wrapper {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  margin-left: 100px;
+  border-radius: 20px;
+}
+
+/* Animated Border */
+.kite-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 6px;
+  background: linear-gradient(45deg, red, yellow, blue, green);
+  border-radius: 20px;
+  animation: rotateBorder 8s linear infinite;
+
+  -webkit-mask: 
+    linear-gradient(#000 0 0) content-box, 
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Text container */
+.text {
+  position: absolute;
+  inset: 10px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  animation: floatText 3s ease-in-out infinite;
+}
+
+/* Text Styling */
+.text h1, .text h2, .text p {
+  animation: glowFade 3s ease-in-out infinite;
+}
+
+.text h1 {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 600;
+  color: blue;
+}
+
+.text h2 {
+  margin: 10px 0;
+  font-size: 40px;
+  font-weight: bold;
+  background: linear-gradient(red);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text p {
+  margin: 0;
+  font-size: 38px;
+  color: green;
+  letter-spacing: 1px;
+}
+
+/* Right Side Container */
+.box-container{
+    display: flex;
+    justify-content: end;
+    margin-top: -440px;
+    margin-right: 50px;
+}
+
+.box-2{
+    width: 350px;
+    height: 500px;
+    border-radius: 20px;
+    object-fit: cover; /* image stretch ko avoid karega */
+}
+
+/* Slow Rotation */
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Floating animation */
+@keyframes floatText {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Glow effect */
+@keyframes glowFade {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+    opacity: 0;
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255,255,255,1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,61 @@
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header {
+  height: 120px;
+  width: 100%;
+  background: linear-gradient(135deg, #b6fbff,#96befaf0, #7fd3d5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo left, icons right */
+  padding: 0 30px;
+  position: relative;
+}
+
+/* Logo Left */
+.logo {
+  height: 120px;
+  width: 100px;
+}
+
+/* Center Links */
+.links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 60px;
+}
+
+.links a {
+  text-decoration: none;
+  color: #0B2545;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  transition: color 0.3s;
+  font-size: 1.2rem;
+}
+
+.links a:hover {
+  color: #83a4d4;
+}
+
+/* Right Side Social Icons */
+.social-icons {
+  display: flex;
+  gap: 30px;
+}
+
+.social-icons a {
+  color: #0B2545;
+  font-size: 25px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #83a4d4;
+}
